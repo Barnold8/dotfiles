@@ -1,1 +1,5 @@
-* 20 * * * ~/Code/MassScripts/Linux/changeWallpaper.sh /mnt/HDD/Wallpapers noctalia -r
+5 21 * * * /home/brandon/Code/MassScripts/CronSpecific/nightLight.sh 1 
+5 22 * * * /home/brandon/Code/MassScripts/CronSpecific/nightLight.sh 2
+5 23 * * * /home/brandon/Code/MassScripts/CronSpecific/nightLight.sh 3
+0 21 * * * XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=wayland-1 /home/brandon/Code/MassScripts/Linux/changeWallpaper.sh /mnt/HDD/Wallpapers noctalia -r
+
