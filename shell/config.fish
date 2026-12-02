@@ -120,6 +120,8 @@ alias bedTime="~/Code/MassScripts/Linux/bedtime.sh"
 alias bedtime="bedTime"
 alias gotoScripts="cd ~/Code/MassScripts/Linux"
 alias updateBedTime="updatePackages && bedTime"
+alias getOSInfo="cat /etc/os-release"
+alias getOSuname="uname -a"
 
 # MISC
 alias newKitty="~./Code/MassScripts/Linux/catWallpaper.sh noctalia"
