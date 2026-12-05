@@ -21,7 +21,10 @@ hl.bind("SUPER + H", hl.dsp.exec_cmd("/home/brandon/Code/MassScripts/Linux/chang
 
 hl.bind("SUPER + G", hl.dsp.exec_cmd("/home/brandon/Code/MassScripts/Linux/changeWallpaper.sh /mnt/HDD/Wallpapers noctalia -r"))
 
-
 hl.bind("SUPER + N", function()
     hl.dispatch(hl.dsp.focus({ workspace = "empty" }))
 end)
+
+hl.bind("SUPER + D",hl.dsp.exec_cmd("/home/brandon/Code/MassScripts/Linux/audioChanger.sh"))
+
+

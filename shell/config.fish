@@ -16,6 +16,8 @@ alias updateConfigs="sudo yes | updateFishConfig && yes | updateHyprlandConfig &
 
 alias updatePackages="sudo pacman -Syu --noconfirm"
 
+alias checkLastUpdate="echo ========Last full upgrade======== && echo \"\" && grep -i \"full system upgrade\" /var/log/pacman.log | tail -n 20 && echo ========Package history======== && echo \"\" && tac /var/log/pacman.log | grep -m 30 \"upgraded\""
+
 
 # Shell commands
 alias cls="clear"
