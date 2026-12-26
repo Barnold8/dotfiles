@@ -14,13 +14,9 @@ alias updateHyprlandConfig="cp -i {~/.config/hypr/hyprland.conf,~/.config/hypr/h
 alias updateCron="sudo cp -r /var/spool/cron/ ~/Code/Dotfiles/ && sudo chown -R $USER ~/Code/Dotfiles/cron "
 alias updateFastFetch="cp -r ~/.config/fastfetch ~/Code/Dotfiles/"
 alias updateConfigs="sudo yes | updateFishConfig && yes | updateHyprlandConfig && yes | updateCron && updateFastFetch && cd ~/Code/Dotfiles && git add . && git commit -m \"Update Configs\" && pushToGit && cd -"
-
-
-
 alias updatePackages="sudo pacman -Syu --noconfirm"
-
 alias checkLastUpdate="echo ========Last full upgrade======== && echo \"\" && grep -i \"full system upgrade\" /var/log/pacman.log | tail -n 20 && echo ========Package history======== && echo \"\" && tac /var/log/pacman.log | grep -m 30 \"upgraded\""
-
+alias up="paru -Pw; and paru -Syu"
 
 # Shell commands
 alias cls="clear"
@@ -98,10 +94,13 @@ alias isVPN="sudo systemctl status mullvad-daemon"
 alias getDefaultGateway="ip r | grep ^def"
 alias getIPaddrs="ip address | grep -oP \"inet [0-9]{1,}[\.][0-9]{1,}[\.][0-9]{1,}[\.][0-9]{1,}\""
 alias getRouterMAC="nmcli device wifi list | grep -oP \"^\*\s+\K[a-zA-Z0-9]{2}(:[a-zA-Z0-9]{2}){5}\""
-alias listeningServices="ss -punat"
+alias ports="sudo ss -tulpn | grep LISTEN"
 alias startSSH="sudo systemctl enable --now sshd && echo \"IP is one of the following:\" && getIPaddrs && echo \"Username is:\" && echo $USER"
 alias forceScanForRouters="nmcli device wifi rescan"
-	# SECURITY
+alias lockWifiBSSID='nmcli connection modify (nmcli -t -f NAME connection show --active | head -n1) wifi.bssid (getRouterMAC)'
+alias myip="curl -s ifconfig.me; echo"
+
+# SECURITY
 alias loginHistory="sudo journalctl -t gdm -t lightdm -t sshd -t sudo --since \"2 days ago\""
 alias sshConnections="sudo journalctl -u sshd.service -n 50"
 alias PAMSessions="sudo journalctl | grep -i \"session opened\""
@@ -138,3 +137,8 @@ alias bedrock="~/Programs/AppImages/bed*"
 alias ff="fastfetch"
 alias whyCrash="journalctl -b -1 -p 3" # For previous boot's systemd journal
 alias whyKrash="journalctl -k -b -1" # for kernel messages
+alias whyFreeze="journalctl -b -1 -n 50 --no-pager" # to see generalisation for freeze (writing these why's as an information gatherer for broadcom driver failure)
+alias bootHistory="last -x | head -n 15"
+alias killWindow="hyprctl kill"
+alias pacnew="sudo find /etc -name '*.pacnew' 2>/dev/null"
+alias hyprwin="sleep 2 && hyprctl activewindow"
