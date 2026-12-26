@@ -81,7 +81,7 @@ alias listCache="sudo du -sh * | sort -h"
 
 alias removeOrphans="sudo pacman -Rns (pacman -Qdtq)"
 alias removePackageCache="sudo pacman -Sc"
-alias removeTrash="rm -rf ~/.local/share/Trash"
+alias removeTrash="rm -rf ~/.local/share/Trash/*"
 alias cleanSystem="removeOrphans && removePackageCache && removeTrash"
 
 alias diskUsage="ncdu"
@@ -93,13 +93,14 @@ alias gpuUsageMinimal="gpustat -i 1"
 alias gpuUsage="nvtop"
 	# NETWORK
 alias rebootNetwork="sudo systemctl restart NetworkManager"
+alias turnOffWifi="nmcli radio wifi off"
 alias isVPN="sudo systemctl status mullvad-daemon"
 alias getDefaultGateway="ip r | grep ^def"
 alias getIPaddrs="ip address | grep -oP \"inet [0-9]{1,}[\.][0-9]{1,}[\.][0-9]{1,}[\.][0-9]{1,}\""
 alias getRouterMAC="nmcli device wifi list | grep -oP \"^\*\s+\K[a-zA-Z0-9]{2}(:[a-zA-Z0-9]{2}){5}\""
 alias listeningServices="ss -punat"
 alias startSSH="sudo systemctl enable --now sshd && echo \"IP is one of the following:\" && getIPaddrs && echo \"Username is:\" && echo $USER"
-alias forceScanForRouters="sudo modprobe -r wl && sudo modprobe wl"
+alias forceScanForRouters="nmcli device wifi rescan"
 	# SECURITY
 alias loginHistory="sudo journalctl -t gdm -t lightdm -t sshd -t sudo --since \"2 days ago\""
 alias sshConnections="sudo journalctl -u sshd.service -n 50"
@@ -129,9 +130,11 @@ alias getOSInfo="cat /etc/os-release"
 alias getOSuname="uname -a"
 
 # MISC
-alias newKitty="~./Code/MassScripts/Linux/catWallpaper.sh noctalia"
+alias newKitty="~/Code/MassScripts/Linux/catWallpaper.sh noctalia"
 alias changeWallpaper="~/Code/MassScripts/Linux/changeWallpaper.sh /mnt/HDD/Wallpapers noctalia"
 alias changeWallpaperRandom="changeWallpaper -r"
 alias listAppImages="ls -d -1 ~/Programs/AppImages/**/*.AppImage"
-alias bedrock="./Programs/AppImages/bed*"
+alias bedrock="~/Programs/AppImages/bed*"
 alias ff="fastfetch"
+alias whyCrash="journalctl -b -1 -p 3" # For previous boot's systemd journal
+alias whyKrash="journalctl -k -b -1" # for kernel messages
