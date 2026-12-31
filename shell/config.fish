@@ -25,6 +25,8 @@ alias printAliases="cat ~/.config/fish/config.fish"
 alias cmdHistory="history" # cos im on fish but if i move to a different terminal emulator, change this to a different command
 alias ..="cd ../"
 alias ...="cd ../../"
+alias exe="wine"
+alias msi="msiexec -i"
 # System commands
 
 	# DISK
@@ -142,3 +144,5 @@ alias bootHistory="last -x | head -n 15"
 alias killWindow="hyprctl kill"
 alias pacnew="sudo find /etc -name '*.pacnew' 2>/dev/null"
 alias hyprwin="sleep 2 && hyprctl activewindow"
+alias enableTeamViewer="sudo systemctl enable --now teamviewerd"
+alias logPackages="begin; pacman -Qet; pacman -Qemt; pacman -Qe; end | grep -o -P '.+?(?=\s)' | sort -u > packages"
