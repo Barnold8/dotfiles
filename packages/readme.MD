@@ -4,5 +4,4 @@ This is just a place for me to store all the packages I have installed on my sys
 
 Packages are logged with the following alias
 
-``alias logPackages="begin; pacman -Qet; pacman -Qemt; pacman -Qe; end | grep -o -P '.+?(?=\s)' | s
-ort -u > packages"`` 
+``alias logPackages="begin; pacman -Qet; pacman -Qemt; pacman -Qe; end | grep -o -P '.+?(?=\s)' | sort -u > packages"`` 
