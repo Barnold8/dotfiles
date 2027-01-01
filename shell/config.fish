@@ -101,6 +101,8 @@ alias startSSH="sudo systemctl enable --now sshd && echo \"IP is one of the foll
 alias forceScanForRouters="nmcli device wifi rescan"
 alias lockWifiBSSID='nmcli connection modify (nmcli -t -f NAME connection show --active | head -n1) wifi.bssid (getRouterMAC)'
 alias myip="curl -s ifconfig.me; echo"
+alias netCheck="echo \"Verifying DNS resolution\" && ping www.google.com -c 4 && echo \"pinging google DNS server\" && ping 8.8.8.8 -c 4 && echo \"Verifying NIC\" && ping 127.0.0.1 -c 4 " 
+
 
 # SECURITY
 alias loginHistory="sudo journalctl -t gdm -t lightdm -t sshd -t sudo --since \"2 days ago\""
@@ -108,7 +110,7 @@ alias sshConnections="sudo journalctl -u sshd.service -n 50"
 alias PAMSessions="sudo journalctl | grep -i \"session opened\""
 alias sudoHistory="sudo journalctl _COMM=sudo"
 alias sudoers="sudo grep -R 'sudo' /etc/sudoers*"
-
+alias virusScan="clamscan"
 
 # Programs
 alias timer="~/Code/TerminalAlarm/build/Alarm"
@@ -145,4 +147,5 @@ alias killWindow="hyprctl kill"
 alias pacnew="sudo find /etc -name '*.pacnew' 2>/dev/null"
 alias hyprwin="sleep 2 && hyprctl activewindow"
 alias enableTeamViewer="sudo systemctl enable --now teamviewerd"
+alias printPackages="begin; pacman -Qet; pacman -Qemt; pacman -Qe; end | grep -o -P '.+?(?=\s)' | sort -u "
 alias logPackages="begin; pacman -Qet; pacman -Qemt; pacman -Qe; end | grep -o -P '.+?(?=\s)' | sort -u > packages"
